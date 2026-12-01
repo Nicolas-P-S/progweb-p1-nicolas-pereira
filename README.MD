@@ -4,8 +4,8 @@ Sistema para organizar estudos: cada pessoa cria seus **objetivos** de aprendiza
 (por exemplo, "aprender SQL") e as **tarefas** para alcançá-los. Cada usuário vê
 apenas os próprios dados. Projeto 1 da disciplina Programação Web (UEPB, 2026.2).
 
-- **Aplicação:** https://SEU-FRONT.vercel.app
-- **API:** https://SEU-SERVICO.onrender.com
+- **Aplicação:** https://progweb-p1-nicolas-pereira-frontend.vercel.app/
+- **API:** https://progweb-p1-nicolas-pereira.onrender.com
 - **Vídeo de apresentação:** (link)
 
 **Conta de demonstração:** `demo@exemplo.com` / `demo123` (dados fictícios).
