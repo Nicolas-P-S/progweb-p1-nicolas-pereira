@@ -6,7 +6,7 @@ apenas os próprios dados. Projeto 1 da disciplina Programação Web (UEPB, 2026
 
 - **Aplicação:** https://progweb-p1-nicolas-pereira-frontend.vercel.app/
 - **API:** https://progweb-p1-nicolas-pereira.onrender.com
-- **Vídeo de apresentação:** (link)
+- **Vídeo de apresentação:** https://www.youtube.com/watch?v=EALQh9td0aE
 
 **Conta de demonstração:** `demo@exemplo.com` / `demo123` (dados fictícios).
 
