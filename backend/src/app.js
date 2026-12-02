@@ -6,6 +6,7 @@ import tarefasRouter from './routes/tarefas.js';
 import { logger } from './middleware/logger.js';
 import { autenticar } from './middleware/autenticar.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import helmet from 'helmet'
 
 const app = express();
 
@@ -13,6 +14,7 @@ const app = express();
 // Em produção, a origem do front vem da variável CORS_ORIGIN.
 const origens = (process.env.CORS_ORIGIN
   ?? 'http://localhost:5500,http://127.0.0.1:5500').split(',');
+app.use(helmet())
 app.use(cors({ origin: origens }));
 app.use(express.json());
 app.use(logger);
