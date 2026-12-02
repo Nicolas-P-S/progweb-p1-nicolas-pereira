@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141d">
+  <title>Trilha — Objetivos e tarefas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="aviso" class="alert d-none app-notice" role="status" aria-live="polite"></div>
+
+  <!-- Acesso: authView.js controla a visibilidade desta área. -->
+  <main id="tela-auth" class="auth-screen d-none" aria-label="Acesso">
+    <section class="auth-brand">
+      <div class="brand-mark">T</div>
+      <span class="eyebrow">ORGANIZE SEU APRENDIZADO</span>
+      <h1>Um passo de cada vez.</h1>
+      <p>Transforme objetivos em tarefas e acompanhe sua evolução.</p>
+      <div class="auth-decoration" aria-hidden="true"></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-forms">
+        <div class="auth-heading">
+          <span class="eyebrow">BEM-VINDO</span>
+          <h2>Acesse sua conta</h2>
+          <p>Entre ou crie uma conta para continuar.</p>
+        </div>
+        <div class="auth-card">
+          <h3>Entrar</h3>
+          <form id="form-login" novalidate>
+            <div class="mb-3">
+              <label for="login-email" class="form-label">E-mail</label>
+              <input id="login-email" name="email" type="email" class="form-control" autocomplete="username" placeholder="voce@exemplo.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="login-senha" class="form-label">Senha</label>
+              <input id="login-senha" name="senha" type="password" class="form-control" autocomplete="current-password" placeholder="Sua senha" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Entrar na conta</button>
+          </form>
+        </div>
+        <div class="auth-card auth-register">
+          <h3>Criar conta</h3>
+          <form id="form-cadastro" novalidate>
+            <div class="mb-3">
+              <label for="cad-nome" class="form-label">Nome</label>
+              <input id="cad-nome" name="nome" type="text" maxlength="100" class="form-control" autocomplete="name" placeholder="Seu nome" required>
+            </div>
+            <div class="mb-3">
+              <label for="cad-email" class="form-label">E-mail</label>
+              <input id="cad-email" name="email" type="email" maxlength="254" class="form-control" autocomplete="email" placeholder="voce@exemplo.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="cad-senha" class="form-label">Senha (mín. 6 caracteres)</label>
+              <input id="cad-senha" name="senha" type="password" maxlength="128" class="form-control" autocomplete="new-password" placeholder="Crie uma senha" required>
+            </div>
+            <button type="submit" class="btn btn-outline-light w-100">Criar minha conta</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- authView.js exibe este bloco após a autenticação. -->
+  <div id="app-logado" class="app-shell d-none">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="#inicio" aria-label="Trilha - início">
+        <span class="brand-mark">T</span>
+        <span><strong>trilha</strong><small>SEU ESPAÇO DE EVOLUÇÃO</small></span>
+      </a>
+      <div class="sidebar-caption">MENU PRINCIPAL</div>
+      <nav class="sidebar-nav" aria-label="Navegação principal">
+        <a class="nav-link active" href="#inicio"><span class="nav-icon">⌂</span> Visão geral</a>
+        <a class="nav-link" href="#secao-objetivos"><span class="nav-icon">◎</span> Objetivos</a>
+        <a class="nav-link" href="#secao-tarefas"><span class="nav-icon">✓</span> Tarefas</a>
+        <a class="nav-link" href="#secao-anotacoes"><span class="nav-icon">✎</span> Anotações</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tip-icon">✦</span><strong>Continue avançando</strong><p>Pequenas ações constroem grandes resultados.</p></div>
+        <div class="sidebar-footer">TRILHA · UEPB · 2026</div>
+      </div>
+    </aside>
+
+    <div class="app-main" id="inicio">
+      <header class="topbar">
+        <div><span class="eyebrow">SEU PAINEL</span><h1>Visão geral</h1></div>
+        <div id="usuario-barra" class="user-area d-none">
+          <div class="user-avatar" aria-hidden="true">U</div>
+          <span id="usuario-nome" class="user-name"></span>
+          <button id="btn-sair" type="button" class="btn btn-sm btn-outline-light">Sair</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <section class="welcome-banner">
+          <div><span class="eyebrow">PLANEJE · EXECUTE · EVOLUA</span><h2>Seu progresso começa aqui.</h2><p>Organize seus objetivos e transforme cada um deles em tarefas realizáveis.</p></div>
+          <div class="banner-symbol" aria-hidden="true">↗</div>
+        </section>
+
+        <section id="painel" class="overview" aria-label="Resumo do seu progresso">
+          <div class="stat-grid">
+            <article class="stat-card"><span class="stat-label">PARA HOJE</span><strong id="stat-hoje" class="stat-value numero">—</strong><small>tarefas com prazo hoje</small></article>
+            <article id="card-atrasadas" class="stat-card"><span class="stat-label">ATRASADAS</span><strong id="stat-atrasadas" class="stat-value numero">—</strong><small>pendentes depois do prazo</small></article>
+            <article class="stat-card"><span class="stat-label">PENDENTES</span><strong id="stat-pendentes" class="stat-value numero">—</strong><small>ainda por fazer</small></article>
+            <article class="stat-card"><span class="stat-label">CONCLUÍDAS</span><strong id="stat-concluidas" class="stat-value numero">—</strong><small>tarefas finalizadas</small></article>
+          </div>
+          <article class="panel progress-panel">
+            <div class="panel-heading list-heading"><div><h3>Progresso por objetivo</h3><p>Tarefas concluídas em cada objetivo.</p></div><span class="list-label">EVOLUÇÃO</span></div>
+            <p id="painel-progresso-vazio" class="empty-state"></p>
+            <ul id="painel-progresso" class="progress-list"></ul>
+          </article>
+        </section>
+
+        <section id="secao-objetivos" class="workspace-section" aria-labelledby="titulo-objetivos">
+          <div class="section-heading"><div><span class="eyebrow">01 / PLANEJAMENTO</span><h2 id="titulo-objetivos">Seus objetivos</h2><p>Defina o que você quer alcançar.</p></div></div>
+          <div class="workspace-grid">
+            <article class="panel form-panel">
+              <div class="panel-heading"><span class="panel-icon">＋</span><div><h3>Novo objetivo</h3><p>Descreva seu próximo passo.</p></div></div>
+              <form id="form-objetivo" novalidate>
+                <div class="mb-3"><label for="obj-titulo" class="form-label">Título</label><input id="obj-titulo" name="titulo" type="text" maxlength="120" class="form-control" placeholder="Ex.: Aprender Java" required></div>
+                <div class="mb-3"><label for="obj-descricao" class="form-label">Descrição <span class="optional">(opcional)</span></label><textarea id="obj-descricao" name="descricao" rows="3" maxlength="2000" class="form-control" placeholder="Adicione alguns detalhes..."></textarea></div>
+                <div class="mb-3"><label for="obj-prazo" class="form-label">Prazo <span class="optional">(opcional)</span></label><input id="obj-prazo" name="prazo" type="date" class="form-control"></div>
+                <div class="mb-3"><label for="obj-status" class="form-label">Status</label><select id="obj-status" name="status" class="form-select"><option value="EM_ANDAMENTO">Em andamento</option><option value="CONCLUIDO">Concluído</option></select></div>
+                <div class="form-actions"><button id="obj-salvar" type="submit" class="btn btn-primary">Cadastrar objetivo</button><button id="obj-cancelar" type="button" class="btn btn-outline-secondary d-none">Cancelar</button></div>
+              </form>
+            </article>
+            <article class="panel list-panel">
+              <div class="panel-heading list-heading"><div><h3>Lista de objetivos</h3><p>O que você está buscando alcançar.</p></div><span class="list-label">OBJETIVOS</span></div>
+              <div id="objetivos-carregando" class="state-message"><div class="spinner-border spinner-border-sm" role="status" aria-label="Carregando"></div><p>Carregando objetivos...</p></div>
+              <div id="objetivos-erro" class="alert alert-danger d-none" role="alert"><p id="objetivos-erro-msg" class="mb-2"></p><button id="objetivos-recarregar" type="button" class="btn btn-sm btn-outline-danger">Tentar novamente</button></div>
+              <p id="objetivos-vazio" class="empty-state d-none">Você ainda não cadastrou objetivos.<br><span>Use o formulário ao lado para adicionar o primeiro.</span></p>
+              <div id="objetivos-sucesso" class="table-responsive d-none data-table-wrap"><table class="table align-middle mb-0"><thead><tr><th scope="col">ID</th><th scope="col">Objetivo</th><th scope="col">Prazo</th><th scope="col">Status</th><th scope="col" class="text-end">Ações</th></tr></thead><tbody id="objetivos-linhas"></tbody></table></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="secao-tarefas" class="workspace-section" aria-labelledby="titulo-tarefas">
+          <div class="section-heading"><div><span class="eyebrow">02 / EXECUÇÃO</span><h2 id="titulo-tarefas">Suas tarefas</h2><p>Divida seus objetivos em ações menores.</p></div></div>
+          <div class="workspace-grid">
+            <article class="panel form-panel">
+              <div class="panel-heading"><span class="panel-icon">＋</span><div><h3>Nova tarefa</h3><p>Adicione uma atividade ao objetivo.</p></div></div>
+              <form id="form-tarefa" novalidate>
+                <div class="mb-3"><label for="tarefa-objetivo" class="form-label">Objetivo relacionado</label><select id="tarefa-objetivo" name="objetivoId" class="form-select" required><option value="">Selecione um objetivo...</option></select></div>
+                <div class="mb-3"><label for="tarefa-titulo" class="form-label">Título da tarefa</label><input id="tarefa-titulo" name="titulo" type="text" maxlength="200" class="form-control" placeholder="Ex.: Estudar orientação a objetos" required></div>
+                <div class="mb-3"><label for="tarefa-prazo" class="form-label">Prazo</label><input id="tarefa-prazo" name="prazo" type="date" class="form-control" required></div>
+                <div class="mb-3"><label for="tarefa-status" class="form-label">Status</label><select id="tarefa-status" name="status" class="form-select"><option value="PENDENTE">Pendente</option><option value="CONCLUIDA">Concluída</option></select></div>
+                <div class="form-actions"><button id="tarefa-salvar" type="submit" class="btn btn-primary">Criar tarefa</button><button id="tarefa-cancelar" type="button" class="btn btn-outline-secondary d-none">Cancelar</button></div>
+              </form>
+            </article>
+            <article class="panel list-panel">
+              <div class="panel-heading list-heading"><div><h3>Lista de tarefas</h3><p>Acompanhe as atividades dos seus objetivos.</p></div><span class="list-label">TAREFAS</span></div>
+              <div class="filter-bar" role="search" aria-label="Filtrar tarefas">
+                <input id="filtro-tarefa-busca" type="search" maxlength="100" class="form-control" placeholder="Buscar tarefa..." aria-label="Buscar tarefa">
+                <select id="filtro-tarefa-status" class="form-select" aria-label="Filtrar por status"><option value="">Todos os status</option><option value="PENDENTE">Pendentes</option><option value="CONCLUIDA">Concluídas</option></select>
+                <select id="filtro-tarefa-objetivo" class="form-select" aria-label="Filtrar por objetivo"><option value="">Todos os objetivos</option></select>
+                <button id="filtro-tarefa-limpar" type="button" class="btn btn-sm btn-outline-secondary">Limpar</button>
+              </div>
+              <div id="tarefas-carregando" class="state-message"><div class="spinner-border spinner-border-sm" role="status" aria-label="Carregando"></div><p>Carregando tarefas...</p></div>
+              <div id="tarefas-erro" class="alert alert-danger d-none" role="alert"><p id="tarefas-erro-msg" class="mb-2"></p><button id="tarefas-recarregar" type="button" class="btn btn-sm btn-outline-danger">Tentar novamente</button></div>
+              <p id="tarefas-vazio" class="empty-state d-none">Você ainda não cadastrou tarefas.<br><span>Crie um objetivo e adicione atividades para ele.</span></p>
+              <p id="tarefas-vazio-filtro" class="empty-state d-none">Nenhuma tarefa com esses filtros.<br><span>Ajuste a busca ou clique em Limpar.</span></p>
+              <div id="tarefas-sucesso" class="table-responsive d-none data-table-wrap"><table class="table align-middle mb-0"><thead><tr><th scope="col">ID</th><th scope="col">Objetivo</th><th scope="col">Tarefa</th><th scope="col">Prazo</th><th scope="col">Status</th><th scope="col" class="text-end">Ações</th></tr></thead><tbody id="tarefas-linhas"></tbody></table></div>
+            </article>
+          </div>
+        </section>
+        <section id="secao-anotacoes" class="workspace-section" aria-labelledby="titulo-anotacoes">
+          <div class="section-heading"><div><span class="eyebrow">03 / REGISTRO</span><h2 id="titulo-anotacoes">Suas anotações</h2><p>Guarde o que você aprende em cada objetivo.</p></div></div>
+          <div class="workspace-grid">
+            <article class="panel form-panel">
+              <div class="panel-heading"><span class="panel-icon">＋</span><div><h3>Nova anotação</h3><p>Registre uma ideia, resumo ou dúvida.</p></div></div>
+              <form id="form-anotacao" novalidate>
+                <div class="mb-3"><label for="nota-objetivo" class="form-label">Objetivo relacionado</label><select id="nota-objetivo" name="objetivoId" class="form-select" required><option value="">Selecione um objetivo...</option></select></div>
+                <div class="mb-3"><label for="nota-titulo" class="form-label">Título</label><input id="nota-titulo" name="titulo" type="text" maxlength="120" class="form-control" placeholder="Ex.: Diferença entre JOIN e LEFT JOIN" required></div>
+                <div class="mb-3"><label for="nota-conteudo" class="form-label">Conteúdo <span class="optional">(opcional)</span></label><textarea id="nota-conteudo" name="conteudo" rows="6" maxlength="10000" class="form-control" placeholder="Escreva com suas palavras..."></textarea></div>
+                <div class="form-actions"><button id="nota-salvar" type="submit" class="btn btn-primary">Salvar anotação</button><button id="nota-cancelar" type="button" class="btn btn-outline-secondary d-none">Cancelar</button></div>
+              </form>
+            </article>
+            <article class="panel list-panel">
+              <div class="panel-heading list-heading"><div><h3>Lista de anotações</h3><p>O que você registrou até agora.</p></div><span class="list-label">ANOTAÇÕES</span></div>
+              <div class="filter-bar" role="search" aria-label="Filtrar anotações">
+                <input id="filtro-nota-busca" type="search" maxlength="100" class="form-control" placeholder="Buscar anotação..." aria-label="Buscar anotação">
+                <select id="filtro-nota-objetivo" class="form-select" aria-label="Filtrar por objetivo"><option value="">Todos os objetivos</option></select>
+                <button id="filtro-nota-limpar" type="button" class="btn btn-sm btn-outline-secondary">Limpar</button>
+              </div>
+              <div id="notas-carregando" class="state-message"><div class="spinner-border spinner-border-sm" role="status" aria-label="Carregando"></div><p>Carregando anotações...</p></div>
+              <div id="notas-erro" class="alert alert-danger d-none" role="alert"><p id="notas-erro-msg" class="mb-2"></p><button id="notas-recarregar" type="button" class="btn btn-sm btn-outline-danger">Tentar novamente</button></div>
+              <p id="notas-vazio" class="empty-state d-none">Você ainda não tem anotações.<br><span>Use o formulário ao lado para registrar a primeira.</span></p>
+              <p id="notas-vazio-filtro" class="empty-state d-none">Nenhuma anotação com esses filtros.<br><span>Ajuste a busca ou clique em Limpar.</span></p>
+              <div id="notas-sucesso" class="notes-wrap d-none"><div id="notas-lista" class="notes-grid"></div></div>
+            </article>
+          </div>
+        </section>
+        <footer class="page-footer">Feito para manter seus planos em movimento. <span>TRILHA · 2026</span></footer>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
