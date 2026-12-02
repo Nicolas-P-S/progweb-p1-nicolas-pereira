@@ -24,7 +24,9 @@ export const objetivoService = {
   },
 
   async atualizar(id, dados) {
-    return api.put(`/objetivos/${id}`, preparar(dados));
+    // No PUT, omitir o prazo significa "manter o antigo". Para REMOVER o prazo,
+    // o campo vazio precisa ir como null (o back aceita desde a v1.1).
+    return api.put(`/objetivos/${id}`, { ...preparar(dados), prazo: dados.prazo || null });
   },
 
   remover(id) {

@@ -1,4 +1,5 @@
 import { api } from '../api.js';
+import { consulta } from '../utils/consulta.js';
 
 const STATUS = ['PENDENTE', 'CONCLUIDA'];
 
@@ -17,8 +18,15 @@ function preparar({ titulo, prazo, status, objetivoId }) {
 }
 
 export const tarefaService = {
-  listar() {
-    return api.get('/tarefas');
+  // filtros opcionais: { status, objetivoId, busca }
+  listar(filtros) {
+    return api.get(`/tarefas${consulta(filtros)}`);
+  },
+
+  // PUT parcial: só o status vai no body, o resto da tarefa não muda
+  alterarStatus(id, status) {
+    if (!STATUS.includes(status)) throw new Error('Status inválido.');
+    return api.put(`/tarefas/${id}`, { status });
   },
 
   async criar(dados) {
