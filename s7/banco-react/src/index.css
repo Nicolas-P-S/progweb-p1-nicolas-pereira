@@ -1,0 +1,7 @@
+/* O Bootstrap cuida do resto. Aqui fica só o que é nosso. */
+
+/* Semana 6: o foco do teclado tem de aparecer. */
+:focus-visible {
+  outline: 3px solid #21295c;
+  outline-offset: 2px;
+}
